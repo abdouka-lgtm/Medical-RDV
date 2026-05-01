@@ -1,0 +1,53 @@
+/* ═══════════════════════════════════════════════
+   Medical_RDV — Design System
+   Direction: Luxury Medical / Editorial Clarity
+   ═══════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Palette */
+  --ink:        #0A0F14;
+  --ink-soft:   #1A2530;
+  --ink-mid:    #253345;
+  --emerald:    #0B7A5E;
+  --emerald-l:  #0F9B76;
+  --emerald-xl: #12C490;
+  --sage:       #C8E6DC;
+  --cream:      #F7F4EF;
+  --warm-white: #FEFCF9;
+  --gold:       #C9A84C;
+  --gold-l:     #E8C96A;
+  --slate:      #6B8099;
+  --error:      #D94F4F;
+  --warn:       #E08C3A;
+  --ok:         #2E9E6B;
+
+  /* Glass (dark context) */
+  --g-bg:   rgba(255,255,255,0.05);
+  --g-bd:   rgba(255,255,255,0.10);
+  --g-bg2:  rgba(255,255,255,0.08);
+
+  /* Glass (light context) */
+  --gl-bg:  rgba(0,0,0,0.04);
+  --gl-bd:  rgba(0,0,0,0.08);
+
+  /* Typography */
+  --serif:  'Cormorant Garamond', Georgia, serif;
+  --sans:   'Outfit', system-ui, sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-2xl: 32px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); font-weight: 300; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+/* Utility */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }

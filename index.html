@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Medical_RDV — Plateforme de prise de rendez-vous médicaux en ligne. Trouvez et réservez avec plus de 180 spécialistes disponibles 24h/24.">
+<title>Medical_RDV — La médecine à votre rythme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A0F14;--ink-s:#1A2530;--ink-m:#253345;
+  --em:#0B7A5E;--em-l:#0F9B76;--em-xl:#12C490;
+  --sage:#C8E6DC;--cream:#F7F4EF;--ww:#FEFCF9;
+  --gold:#C9A84C;--gold-l:#E8C96A;
+  --slate:#6B8099;--err:#D94F4F;--ok:#2E9E6B;
+  --g-bg:rgba(255,255,255,0.05);--g-bd:rgba(255,255,255,0.10);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;background:var(--ink);color:var(--ww);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── NAV ─────────────────────────────────────── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:70px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 60px;
+  transition:all .4s ease;
+}
+.nav.scrolled{
+  background:rgba(10,15,20,0.92);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--g-bd);
+  height:60px;
+}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo-mark{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--em),var(--em-xl));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:20px;font-weight:600;color:#fff;
+  letter-spacing:-1px;
+}
+.nav-logo-text{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--ww);letter-spacing:.5px}
+.nav-logo-text span{color:var(--em-xl)}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{
+  font-size:13px;font-weight:400;color:rgba(255,255,255,0.6);
+  text-decoration:none;letter-spacing:.3px;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;
+  background:var(--em-xl);transition:width .3s ease;
+}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.btn-outline{
+  padding:8px 22px;border-radius:8px;
+  border:1px solid rgba(255,255,255,0.2);
+  background:transparent;color:rgba(255,255,255,0.8);
+  font-family:var(--sans);font-size:13px;font-weight:400;
+  cursor:pointer;text-decoration:none;
+  transition:all .25s;
+}
+.btn-outline:hover{border-color:var(--em-xl);color:var(--em-xl)}
+.btn-fill{
+  padding:9px 24px;border-radius:8px;
+  background:var(--em);border:1px solid var(--em);
+  color:#fff;font-family:var(--sans);font-size:13px;font-weight:500;
+  cursor:pointer;text-decoration:none;
+  transition:all .25s;
+}
+.btn-fill:hover{background:var(--em-l);box-shadow:0 6px 24px rgba(11,122,94,.4)}
+
+/* ── HERO ────────────────────────────────────── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  background:var(--ink);
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 50%, rgba(11,122,94,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 85% 20%, rgba(12,196,144,.08) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 70% 80%, rgba(201,168,76,.06) 0%, transparent 50%),
+    linear-gradient(170deg, #0A0F14 0%, #0D1920 100%);
+}
+.hero-grid-lines{
+  position:absolute;inset:0;z-index:0;opacity:.06;
+  background-image:
+    linear-gradient(rgba(255,255,255,.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.4) 1px, transparent 1px);
+  background-size:80px 80px;
+}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:1200px;margin:0 auto;padding:0 60px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+  padding-top:70px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:100px;
+  background:rgba(11,122,94,.15);
+  border:1px solid rgba(11,122,94,.3);
+  font-size:11px;font-weight:500;color:var(--em-xl);
+  letter-spacing:1.2px;text-transform:uppercase;
+  margin-bottom:28px;
+  animation:fadeUp .6s ease both;
+}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--em-xl);animation:glow 2s ease infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(18,196,144,.6)}50%{box-shadow:0 0 0 5px rgba(18,196,144,0)}}
+
+.hero-h1{
+  font-family:var(--serif);
+  font-size:clamp(48px,5.5vw,80px);
+  font-weight:300;line-height:1.05;
+  letter-spacing:-.03em;
+  animation:fadeUp .6s ease .1s both;
+}
+.hero-h1 em{font-style:italic;color:var(--em-xl)}
+.hero-h1 .h1-muted{color:rgba(255,255,255,.35);font-weight:300}
+.hero-sub{
+  margin-top:24px;font-size:16px;color:rgba(255,255,255,.5);
+  line-height:1.75;max-width:480px;font-weight:300;
+  animation:fadeUp .6s ease .2s both;
+}
+.hero-actions{
+  margin-top:40px;display:flex;gap:14px;align-items:center;
+  animation:fadeUp .6s ease .3s both;
+}
+.btn-hero-primary{
+  padding:14px 36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--em),var(--em-xl));
+  border:none;color:#fff;
+  font-family:var(--sans);font-size:15px;font-weight:500;
+  cursor:pointer;text-decoration:none;
+  transition:all .3s;letter-spacing:.2px;
+}
+.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(11,122,94,.45)}
+.btn-hero-sec{
+  font-size:14px;color:rgba(255,255,255,.5);
+  text-decoration:none;display:flex;align-items:center;gap:8px;
+  transition:color .2s;
+}
+.btn-hero-sec:hover{color:rgba(255,255,255,.9)}
+.arrow-circle{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;transition:all .2s;
+}
+.btn-hero-sec:hover .arrow-circle{border-color:rgba(255,255,255,.5);transform:translateX(3px)}
+
+.hero-numbers{
+  display:flex;gap:40px;margin-top:56px;
+  animation:fadeUp .6s ease .4s both;
+}
+.hero-num{position:relative;padding-left:16px}
+.hero-num::before{
+  content:'';position:absolute;left:0;top:4px;bottom:4px;
+  width:2px;background:linear-gradient(var(--em-xl),transparent);border-radius:1px;
+}
+.num-val{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1}
+.num-lbl{font-size:11px;color:var(--slate);text-transform:uppercase;letter-spacing:.8px;margin-top:4px}
+
+/* ── HERO VISUAL ─────────────────────────────── */
+.hero-visual{
+  position:relative;
+  animation:fadeLeft .8s ease .3s both;
+}
+.booking-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  border:1px solid var(--g-bd);
+  border-radius:20px;padding:28px;
+  backdrop-filter:blur(20px);
+}
+.bc-top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.doc-ava{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#1D4E89,#3A7BBF);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;border:2px solid rgba(255,255,255,.1);
+}
+.doc-name{font-size:15px;font-weight:500;margin-bottom:2px}
+.doc-spec{font-size:12px;color:var(--em-xl)}
+.doc-dot{width:8px;height:8px;border-radius:50%;background:var(--em-xl);margin-left:auto;box-shadow:0 0 8px var(--em-xl)}
+.bc-date-row{
+  display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px;
+}
+.bc-date-row::-webkit-scrollbar{display:none}
+.date-pill{
+  flex-shrink:0;padding:8px 14px;border-radius:10px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  text-align:center;cursor:pointer;transition:all .2s;
+}
+.date-pill.sel{background:rgba(11,122,94,.2);border-color:rgba(11,122,94,.4)}
+.dp-day{font-size:10px;color:var(--slate);text-transform:uppercase;letter-spacing:.5px}
+.dp-num{font-size:17px;font-weight:600;margin-top:2px}
+.dp-num.today{color:var(--em-xl)}
+.slots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.slot{
+  padding:10px;border-radius:10px;text-align:center;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  font-family:var(--mono);font-size:12px;cursor:pointer;
+  transition:all .2s;color:rgba(255,255,255,.7);
+}
+.slot:hover{background:rgba(11,122,94,.15);border-color:rgba(11,122,94,.4);color:#fff}
+.slot.chosen{background:rgba(11,122,94,.25);border-color:var(--em-xl);color:var(--em-xl);font-weight:500}
+.slot.full{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.bc-btn{
+  width:100%;padding:13px;border-radius:10px;
+  background:linear-gradient(135deg,var(--em),var(--em-l));
+  border:none;color:#fff;font-family:var(--sans);font-size:14px;font-weight:500;
+  cursor:pointer;transition:all .25s;
+}
+.bc-btn:hover{box-shadow:0 8px 28px rgba(11,122,94,.4)}
+
+.float-badges{position:absolute}
+.fb1{top:-20px;right:-16px;animation:float1 3.5s ease-in-out infinite}
+.fb2{bottom:-16px;left:-20px;animation:float2 4s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(8px) rotate(-2deg)}}
+.mini-badge{
+  background:rgba(10,15,20,.85);backdrop-filter:blur(16px);
+  border:1px solid var(--g-bd);border-radius:12px;padding:12px 16px;
+  white-space:nowrap;
+}
+.mb-val{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--gold-l)}
+.mb-lbl{font-size:10px;color:var(--slate);margin-top:1px}
+
+/* ── FEATURES ────────────────────────────────── */
+.features{background:var(--cream);padding:120px 0;color:var(--ink)}
+.section-inner{max-width:1200px;margin:0 auto;padding:0 60px}
+.eyebrow-dark{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  color:var(--em);letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.eyebrow-dark::before{content:'';width:20px;height:1px;background:var(--em)}
+.section-h2{
+  font-family:var(--serif);
+  font-size:clamp(36px,4vw,56px);
+  font-weight:300;line-height:1.1;letter-spacing:-.03em;
+  color:var(--ink);
+}
+.section-h2 em{font-style:italic;color:var(--em)}
+.section-sub{font-size:16px;color:var(--slate);margin-top:16px;max-width:520px;line-height:1.7}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.feat-card{
+  padding:36px;background:#fff;border-radius:20px;
+  border:1px solid rgba(0,0,0,.06);
+  position:relative;overflow:hidden;
+  transition:all .35s ease;
+}
+.feat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--em),var(--em-xl));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .35s ease;
+}
+.feat-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.1)}
+.feat-card:hover::before{transform:scaleX(1)}
+.feat-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:rgba(11,122,94,.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:22px;
+}
+.feat-title{font-size:18px;font-weight:600;color:var(--ink);margin-bottom:10px;font-family:var(--serif)}
+.feat-desc{font-size:14px;color:var(--slate);line-height:1.75}
+
+/* ── HOW IT WORKS ────────────────────────────── */
+.how{background:var(--ink);padding:120px 0}
+.how-inner{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.steps{display:flex;flex-direction:column;gap:0}
+.step{
+  display:flex;gap:22px;padding:28px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  cursor:pointer;
+}
+.step:last-child{border-bottom:none}
+.step-num{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  border:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;color:var(--slate);
+  transition:all .3s;
+}
+.step:hover .step-num,.step.active .step-num{
+  background:var(--em);border-color:var(--em);color:#fff;
+  box-shadow:0 0 20px rgba(11,122,94,.4);
+}
+.step-body{flex:1}
+.step-title{font-size:16px;font-weight:500;margin-bottom:6px;transition:color .2s}
+.step:hover .step-title,.step.active .step-title{color:var(--em-xl)}
+.step-desc{font-size:13px;color:var(--slate);line-height:1.65}
+/* phone mock */
+.phone-wrap{display:flex;justify-content:center}
+.phone{
+  width:280px;background:var(--ink-s);
+  border-radius:36px;padding:22px 18px;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 6px rgba(255,255,255,.04);
+}
+.p-notch{width:80px;height:5px;background:rgba(255,255,255,.12);border-radius:3px;margin:0 auto 20px}
+.p-header{font-family:var(--mono);font-size:10px;color:var(--slate);text-align:center;margin-bottom:16px;letter-spacing:.5px}
+.p-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:14px;margin-bottom:10px;
+}
+.p-card-label{font-size:10px;color:var(--em-xl);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.p-card-doc{font-size:13px;font-weight:500;margin-bottom:4px}
+.p-card-time{font-family:var(--mono);font-size:11px;color:var(--slate)}
+.p-card-badge{
+  display:inline-block;padding:2px 8px;border-radius:100px;
+  font-size:10px;background:rgba(11,122,94,.2);color:var(--em-xl);
+  float:right;margin-top:-2px;
+}
+.p-notif{
+  background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);
+  border-radius:12px;padding:12px;display:flex;gap:8px;
+}
+.p-notif-icon{font-size:18px}
+.p-notif-text{font-size:11px;color:rgba(255,255,255,.6);line-height:1.5}
+.p-notif-text strong{color:var(--gold-l)}
+.p-action{
+  text-align:center;padding:12px;border-radius:12px;margin-top:10px;
+  background:linear-gradient(135deg,rgba(11,122,94,.3),rgba(12,196,144,.15));
+  border:1px solid rgba(11,122,94,.3);
+  font-size:12px;font-weight:500;color:var(--em-xl);
+}
+
+/* ── DOCTORS ─────────────────────────────────── */
+.doctors-section{background:var(--cream);padding:120px 0;color:var(--ink)}
+.doctors-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:20px}
+.link-see-all{
+  font-size:13px;color:var(--em);text-decoration:none;
+  display:flex;align-items:center;gap:6px;font-weight:500;
+  transition:gap .2s;
+}
+.link-see-all:hover{gap:10px}
+.doctors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.doc-card{
+  background:#fff;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(0,0,0,.06);
+  transition:all .3s ease;text-decoration:none;color:var(--ink);
+  display:block;
+}
+.doc-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.12)}
+.doc-card-banner{height:90px;position:relative}
+.doc-card-avatar{
+  position:absolute;bottom:-24px;left:24px;
+  width:56px;height:56px;border-radius:50%;
+  border:3px solid #fff;
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+}
+.doc-card-body{padding:36px 24px 24px}
+.dc-name{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:3px}
+.dc-spec{font-size:12px;color:var(--em);font-weight:500;margin-bottom:12px;text-transform:uppercase;letter-spacing:.6px}
+.dc-meta{display:flex;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.dc-m{font-size:12px;color:var(--slate);display:flex;align-items:center;gap:4px}
+.stars{color:var(--gold)}
+.dc-slot{
+  background:rgba(11,122,94,.06);border:1px solid rgba(11,122,94,.15);
+  border-radius:8px;padding:8px 12px;
+  font-size:12px;color:var(--em);font-weight:500;
+}
+
+/* ── SPECIALTIES ─────────────────────────────── */
+.specs-section{background:var(--ink);padding:100px 0}
+.specs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.spec-tile{
+  padding:28px 20px;text-align:center;
+  background:var(--g-bg);border:1px solid var(--g-bd);
+  border-radius:16px;cursor:pointer;
+  text-decoration:none;color:var(--ww);
+  transition:all .25s;
+}
+.spec-tile:hover{background:rgba(11,122,94,.12);border-color:rgba(11,122,94,.3);transform:translateY(-4px)}
+.spec-tile-icon{font-size:34px;display:block;margin-bottom:12px}
+.spec-tile-name{font-size:14px;font-weight:500;margin-bottom:4px}
+.spec-tile-count{font-size:11px;color:var(--slate)}
+
+/* ── TESTIMONIALS ────────────────────────────── */
+.testi-section{background:var(--cream);padding:100px 0;color:var(--ink)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.testi-card{
+  background:#fff;border-radius:20px;padding:32px;
+  border:1px solid rgba(0,0,0,.06);
+}
+.testi-quote{
+  font-family:var(--serif);font-size:18px;font-style:italic;
+  color:var(--ink);line-height:1.65;margin-bottom:24px;
+  font-weight:300;
+}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-ava{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--em),var(--em-xl));
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:600;color:#fff;
+}
+.testi-name{font-size:13px;font-weight:600}
+.testi-role{font-size:11px;color:var(--slate);margin-top:2px}
+.testi-stars{font-size:14px;color:var(--gold);margin-bottom:16px}
+
+/* ── CTA ─────────────────────────────────────── */
+.cta-section{background:var(--ink);padding:100px 0}
+.cta-inner{
+  background:linear-gradient(135deg,var(--em) 0%,var(--em-l) 100%);
+  border-radius:28px;padding:80px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-inner::before{
+  content:'';position:absolute;top:-50%;right:-10%;
+  width:500px;height:500px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.cta-inner::after{
+  content:'';position:absolute;bottom:-50%;left:-10%;
+  width:400px;height:400px;border-radius:50%;
+  background:rgba(0,0,0,.08);
+}
+.cta-h2{
+  font-family:var(--serif);font-size:clamp(32px,4vw,52px);
+  font-weight:300;color:#fff;letter-spacing:-.02em;
+  margin-bottom:16px;position:relative;z-index:1;
+}
+.cta-h2 em{font-style:italic}
+.cta-sub{font-size:16px;color:rgba(255,255,255,.75);margin-bottom:36px;position:relative;z-index:1}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.cta-btn-w{
+  padding:14px 36px;border-radius:10px;
+  background:#fff;color:var(--em);
+  font-family:var(--sans);font-size:15px;font-weight:600;
+  border:none;cursor:pointer;text-decoration:none;
+  transition:all .25s;
+}
+.cta-btn-w:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,0,0,.2)}
+.cta-btn-t{
+  padding:14px 36px;border-radius:10px;
+  background:transparent;color:#fff;
+  font-family:var(--sans);font-size:15px;font-weight:400;
+  border:2px solid rgba(255,255,255,.4);cursor:pointer;text-decoration:none;
+  transition:all .25s;
+}
+.cta-btn-t:hover{border-color:#fff}
+
+/* ── FOOTER ──────────────────────────────────── */
+footer{background:#060B0F;padding:70px 0 36px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-inner{max-width:1200px;margin:0 auto;padding:0 60px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:56px}
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-bottom:16px}
+.footer-logo-mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--em),var(--em-xl));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:17px;font-weight:600;color:#fff}
+.footer-logo-text{font-family:var(--mono);font-size:13px;font-weight:500;color:rgba(255,255,255,.8)}
+.footer-logo-text span{color:var(--em-xl)}
+.footer-desc{font-size:13px;color:var(--slate);line-height:1.75;max-width:260px}
+.footer-col h4{font-size:11px;font-weight:600;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:1px;margin-bottom:18px}
+.footer-col a{display:block;font-size:13px;color:var(--slate);text-decoration:none;padding:4px 0;transition:color .2s}
+.footer-col a:hover{color:var(--em-xl)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.06);padding-top:28px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-copy{font-size:12px;color:var(--slate)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:12px;color:var(--slate);text-decoration:none}
+.footer-legal a:hover{color:rgba(255,255,255,.6)}
+
+/* ── ANIMATIONS ──────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media(max-width:1100px){
+  .hero-content{grid-template-columns:1fr;gap:60px;padding-top:100px}
+  .hero-visual{max-width:480px;margin:0 auto}
+  .how-inner{grid-template-columns:1fr;gap:60px}
+  .features-grid,.doctors-grid,.testi-grid{grid-template-columns:repeat(2,1fr)}
+  .specs-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .nav{padding:0 24px}.nav-links{display:none}
+  .hero-content{padding:0 24px;padding-top:90px}
+  .section-inner{padding:0 24px}
+  .hero-numbers{gap:24px;flex-wrap:wrap}
+  .features-grid,.doctors-grid,.testi-grid,.specs-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-inner{padding:48px 28px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">M</div>
+    <span class="nav-logo-text">Medical<span>_RDV</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Fonctionnalités</a>
+    <a href="#how">Comment ça marche</a>
+    <a href="pages/medecins.php">Médecins</a>
+    <a href="#specialties">Spécialités</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-cta">
+    <a href="pages/login.php" class="btn-outline">Connexion</a>
+    <a href="pages/register.php" class="btn-fill">S'inscrire</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow">Plateforme médicale de référence · Sénégal</div>
+      <h1 class="hero-h1">
+        Votre médecin,<br>
+        <em>disponible</em><br>
+        <span class="h1-muted">quand vous en avez besoin.</span>
+      </h1>
+      <p class="hero-sub">
+        Prenez rendez-vous avec plus de 180 spécialistes en quelques secondes. 24h/24, confirmation instantanée, rappels automatiques.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/register.php" class="btn-hero-primary">Prendre rendez-vous →</a>
+        <a href="pages/medecins.php" class="btn-hero-sec">
+          <span>Voir les médecins</span>
+          <span class="arrow-circle">→</span>
+        </a>
+      </div>
+      <div class="hero-numbers">
+        <div class="hero-num">
+          <div class="num-val">8 500<span style="color:var(--em-xl)">+</span></div>
+          <div class="num-lbl">Patients actifs</div>
+        </div>
+        <div class="hero-num">
+          <div class="num-val">180<span style="color:var(--em-xl)">+</span></div>
+          <div class="num-lbl">Médecins partenaires</div>
+        </div>
+        <div class="hero-num">
+          <div class="num-val">98<span style="color:var(--em-xl)">%</span></div>
+          <div class="num-lbl">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-badges fb1">
+        <div class="mini-badge">
+          <div class="mb-val">+30 min</div>
+          <div class="mb-lbl">Gagnées par consultation</div>
+        </div>
+      </div>
+      <div class="booking-card">
+        <div class="bc-top">
+          <div class="doc-ava">👨‍⚕️</div>
+          <div>
+            <div class="doc-name">Dr. Mamadou Diallo</div>
+            <div class="doc-spec">Cardiologue — Dakar Plateau</div>
+          </div>
+          <div class="doc-dot"></div>
+        </div>
+        <div class="bc-date-row">
+          <div class="date-pill" onclick="selectDate(this)"><div class="dp-day">Lun</div><div class="dp-num">27</div></div>
+          <div class="date-pill sel" onclick="selectDate(this)"><div class="dp-day">Mar</div><div class="dp-num today">28</div></div>
+          <div class="date-pill" onclick="selectDate(this)"><div class="dp-day">Mer</div><div class="dp-num">29</div></div>
+          <div class="date-pill" onclick="selectDate(this)"><div class="dp-day">Jeu</div><div class="dp-num">30</div></div>
+          <div class="date-pill" onclick="selectDate(this)"><div class="dp-day">Ven</div><div class="dp-num">31</div></div>
+        </div>
+        <div class="slots-grid">
+          <div class="slot full">08:00</div>
+          <div class="slot chosen" onclick="pickSlot(this)">09:00</div>
+          <div class="slot" onclick="pickSlot(this)">09:30</div>
+          <div class="slot" onclick="pickSlot(this)">10:30</div>
+          <div class="slot full">11:00</div>
+          <div class="slot" onclick="pickSlot(this)">14:00</div>
+        </div>
+        <button class="bc-btn" onclick="this.textContent='✓ Rendez-vous confirmé !';this.style.background='linear-gradient(135deg,#0B7A5E,#0B5A46)'">
+          Confirmer le rendez-vous
+        </button>
+      </div>
+      <div class="float-badges fb2">
+        <div class="mini-badge">
+          <div class="mb-val" style="color:var(--em-xl);font-size:16px">✓ Confirmé</div>
+          <div class="mb-lbl">RDV 28 jan. · 09:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="eyebrow-dark">Fonctionnalités</div>
+      <h2 class="section-h2">Tout ce qu'il vous faut,<br><em>sans le superflu.</em></h2>
+      <p class="section-sub">Une plateforme conçue pour simplifier chaque étape, de la recherche à la consultation.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon">🔐</div>
+        <h3 class="feat-title">Authentification sécurisée</h3>
+        <p class="feat-desc">Connexion JWT avec double authentification. Données chiffrées AES-256. Conformité RGPD totale. Vos données médicales restent privées.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">📅</div>
+        <h3 class="feat-title">Calendrier intelligent</h3>
+        <p class="feat-desc">Disponibilités en temps réel, zéro double-réservation grâce au verrou optimiste. Gestion automatique des conflits de planning.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">🔔</div>
+        <h3 class="feat-title">Rappels automatiques</h3>
+        <p class="feat-desc">Notifications email et SMS à J-1 et H-2. Réduisez les oublis et les absences. Votre agenda médical toujours à jour.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">🖥️</div>
+        <h3 class="feat-title">Téléconsultation</h3>
+        <p class="feat-desc">Consultez depuis chez vous par vidéo avec vos médecins habituels. Ordonnances numériques délivrées en fin de séance.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">📊</div>
+        <h3 class="feat-title">Dashboard médecin</h3>
+        <p class="feat-desc">Vue journalière, hebdomadaire et mensuelle. Statistiques de consultation, taux de remplissage, gestion des absences.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon">📋</div>
+        <h3 class="feat-title">Dossier médical centralisé</h3>
+        <p class="feat-desc">Consultations, ordonnances, comptes-rendus. Historique complet accessible en un clic, partageable de façon sécurisée.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="how-inner">
+      <div class="reveal">
+        <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--em-xl);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px">
+          <span style="width:20px;height:1px;background:var(--em-xl);display:inline-block"></span>
+          Comment ça marche
+        </div>
+        <h2 style="font-family:var(--serif);font-size:clamp(36px,4vw,52px);font-weight:300;line-height:1.1;letter-spacing:-.03em;margin-bottom:40px">
+          Réservé en<br><em style="font-style:italic;color:var(--em-xl)">4 étapes simples.</em>
+        </h2>
+        <div class="steps">
+          <div class="step active">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <div class="step-title">Créez votre compte</div>
+              <div class="step-desc">Inscription en 2 minutes. Renseignez vos informations de base et vérifiez votre adresse email.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <div class="step-title">Trouvez votre spécialiste</div>
+              <div class="step-desc">Filtrez par spécialité, ville, disponibilité. Consultez les profils, notes et avis patients.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <div class="step-title">Choisissez votre créneau</div>
+              <div class="step-desc">Disponibilités en temps réel. Sélectionnez le créneau qui vous convient. Confirmation instantanée.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <div class="step-title">Recevez vos rappels</div>
+              <div class="step-desc">SMS et email automatiques. Annulation ou report possible jusqu'à 24h avant la consultation.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="p-notch"></div>
+            <div class="p-header">Medical_RDV · Mes rendez-vous</div>
+            <div class="p-card">
+              <div class="p-card-badge">Confirmé ✓</div>
+              <div class="p-card-label">Prochain RDV</div>
+              <div class="p-card-doc">👩‍⚕️ Dr. Fatou Ndiaye</div>
+              <div class="p-card-time" style="margin-top:4px">📅 Mardi 28 Jan · 10:30 · Cabinet</div>
+            </div>
+            <div class="p-card">
+              <div class="p-card-badge" style="background:rgba(201,168,76,.15);color:var(--gold-l)">En attente</div>
+              <div class="p-card-label">RDV suivant</div>
+              <div class="p-card-doc">🩺 Dr. Ibrahima Sow</div>
+              <div class="p-card-time" style="margin-top:4px">📅 Jeu 6 Fév · 14:00 · Téléconsult.</div>
+            </div>
+            <div class="p-notif">
+              <span class="p-notif-icon">🔔</span>
+              <div class="p-notif-text"><strong>Rappel demain</strong><br>Dr. Ndiaye à 10:30 — Pensez à votre carte vitale</div>
+            </div>
+            <div class="p-action">+ Nouveau rendez-vous</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section class="specs-section" id="specialties">
+  <div class="section-inner">
+    <div class="reveal">
+      <div style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--em-xl);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px">
+        <span style="width:20px;height:1px;background:var(--em-xl);display:inline-block"></span>
+        Spécialités disponibles
+      </div>
+      <h2 style="font-family:var(--serif);font-size:clamp(36px,4vw,52px);font-weight:300;letter-spacing:-.03em">
+        Tous les spécialistes,<br><em style="font-style:italic;color:var(--em-xl)">une seule plateforme.</em>
+      </h2>
+    </div>
+    <div class="specs-grid">
+      <a href="pages/medecins.php" class="spec-tile reveal"><span class="spec-tile-icon">❤️</span><div class="spec-tile-name">Cardiologie</div><div class="spec-tile-count">14 médecins</div></a>
+      <a href="pages/medecins.php" class="spec-tile reveal"><span class="spec-tile-icon">🧴</span><div class="spec-tile-name">Dermatologie</div><div class="spec-tile-count">10 médecins</div></a>
+      <a href="pages/medecins.php" class="spec-tile reveal"><span class="spec-tile-icon">👶</span><div class="spec-tile-name">Pédiatrie</div><div class="spec-tile-count">12 médecins</div></a>
+      <a href="pages/medecins.php" class="spec-tile reveal"><span class="spec-tile-icon">👁️</span><div class="spec-tile-name">Ophtalmologie</div><div class="spec-tile-count">8 médecins</div></a>
+      <a href="pages/medecins.php" class="spec-tile reveal"><span class="spec-tile-icon">🧠</span><div class="spec-tile-name">Neurologie</div><div class="spec-tile-count">7 médecins</div></a>
+      <a href="pages/medecins.php" class="spec-tile reveal"><span class="spec-tile-icon">🦴</span><div class="spec-tile-name">Orthopédie</div><div class="spec-tile-count">11 médecins</div></a>
+      <a href="pages/medecins.php" class="spec-tile reveal"><span class="spec-tile-icon">🌸</span><div class="spec-tile-name">Gynécologie</div><div class="spec-tile-count">12 médecins</div></a>
+      <a href="pages/medecins.php" class="spec-tile reveal" style="background:rgba(11,122,94,.1);border-color:rgba(11,122,94,.3)"><span class="spec-tile-icon">➕</span><div class="spec-tile-name" style="color:var(--em-xl)">Voir toutes</div><div class="spec-tile-count">25+ spécialités</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors-section">
+  <div class="section-inner">
+    <div class="doctors-header reveal">
+      <div>
+        <div class="eyebrow-dark">Médecins en vedette</div>
+        <h2 class="section-h2">Rencontrez nos<br><em>spécialistes.</em></h2>
+      </div>
+      <a href="pages/medecins.php" class="link-see-all">Voir tous les médecins →</a>
+    </div>
+    <div class="doctors-grid">
+      <a href="pages/medecin-profil.php" class="doc-card reveal">
+        <div class="doc-card-banner" style="background:linear-gradient(135deg,#0D2B4A,#1A5080)"></div>
+        <div class="doc-card-avatar" style="background:linear-gradient(135deg,#1D4E89,#4A90D9)">👨‍⚕️</div>
+        <div class="doc-card-body">
+          <div class="dc-name">Dr. Mamadou Diallo</div>
+          <div class="dc-spec">Cardiologue</div>
+          <div class="dc-meta">
+            <div class="dc-m"><span class="stars">★★★★★</span>&nbsp;4.9 <span style="color:rgba(107,128,153,.6)">(84)</span></div>
+            <div class="dc-m">📍 Dakar Plateau</div>
+            <div class="dc-m">📹 Téléconsultation</div>
+          </div>
+          <div class="dc-slot">📅 Prochain créneau : Demain à 09:00</div>
+        </div>
+      </a>
+      <a href="pages/medecin-profil.php" class="doc-card reveal">
+        <div class="doc-card-banner" style="background:linear-gradient(135deg,#2A1040,#5A2A80)"></div>
+        <div class="doc-card-avatar" style="background:linear-gradient(135deg,#5B2C9B,#9B59B6)">👩‍⚕️</div>
+        <div class="doc-card-body">
+          <div class="dc-name">Dr. Fatou Ndiaye</div>
+          <div class="dc-spec">Dermatologue</div>
+          <div class="dc-meta">
+            <div class="dc-m"><span class="stars">★★★★★</span>&nbsp;4.8 <span style="color:rgba(107,128,153,.6)">(62)</span></div>
+            <div class="dc-m">📍 Thiès</div>
+          </div>
+          <div class="dc-slot">📅 Prochain créneau : Mardi à 10:30</div>
+        </div>
+      </a>
+      <a href="pages/medecin-profil.php" class="doc-card reveal">
+        <div class="doc-card-banner" style="background:linear-gradient(135deg,#0A3020,#1A6040)"></div>
+        <div class="doc-card-avatar" style="background:linear-gradient(135deg,#0B5C35,#27AE60)">🧑‍⚕️</div>
+        <div class="doc-card-body">
+          <div class="dc-name">Dr. Ibrahima Sow</div>
+          <div class="dc-spec">Cardiologue</div>
+          <div class="dc-meta">
+            <div class="dc-m"><span class="stars">★★★★★</span>&nbsp;4.7 <span style="color:rgba(107,128,153,.6)">(118)</span></div>
+            <div class="dc-m">📍 Ziguinchor</div>
+            <div class="dc-m">📹 Téléconsultation</div>
+          </div>
+          <div class="dc-slot">📅 Prochain créneau : Jeudi à 14:00</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="eyebrow-dark">Témoignages patients</div>
+      <h2 class="section-h2">Ce que disent<br><em>ceux qui nous font confiance.</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote class="testi-quote">"Incroyablement simple. J'ai pris rendez-vous avec un cardiologue en 3 minutes, un dimanche soir. La confirmation est arrivée immédiatement."</blockquote>
+        <div class="testi-author">
+          <div class="testi-ava">MC</div>
+          <div><div class="testi-name">Aminata Diallo</div><div class="testi-role">Patiente depuis 2023 · Dakar · Dakar</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote class="testi-quote">"En tant que médecin, ce système a changé la gestion de mon cabinet. Zéro double-réservation, patients mieux préparés. Je recommande."</blockquote>
+        <div class="testi-author">
+          <div class="testi-ava">DL</div>
+          <div><div class="testi-name">Dr. Abdoulaye Mbaye</div><div class="testi-role">Médecin généraliste · Thiès</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote class="testi-quote">"Les rappels automatiques sont une révolution. Je n'oublie plus jamais mes rendez-vous. La plateforme est intuitive et rassurante."</blockquote>
+        <div class="testi-author">
+          <div class="testi-ava">TR</div>
+          <div><div class="testi-name">Pape Demba Mbaye</div><div class="testi-role">Patient depuis 2024 · Ziguinchor · Ziguinchor</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-inner">
+    <div class="cta-inner reveal">
+      <h2 class="cta-h2">Prêt à prendre soin<br><em>de vous ?</em></h2>
+      <p class="cta-sub">Rejoignez 8 500+ patients qui font confiance à Medical_RDV.</p>
+      <div class="cta-btns">
+        <a href="pages/register.php" class="cta-btn-w">Créer mon compte — c'est gratuit</a>
+        <a href="pages/medecins.php" class="cta-btn-t">Parcourir les médecins</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <div class="footer-logo-mark">M</div>
+          <span class="footer-logo-text">Medical<span>_RDV</span></span>
+        </a>
+        <p class="footer-desc">La plateforme sénégalaise de référence pour la prise de rendez-vous médicaux en ligne. Disponible 24h/24, sécurisée, couvrant Dakar, Thiès, Saint-Louis et toutes les régions.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Patients</h4>
+        <a href="pages/register.php">Créer un compte</a>
+        <a href="pages/login.php">Se connecter</a>
+        <a href="pages/medecins.php">Trouver un médecin</a>
+        <a href="#">Spécialités</a>
+      </div>
+      <div class="footer-col">
+        <h4>Médecins</h4>
+        <a href="pages/register.php">Rejoindre le réseau</a>
+        <a href="pages/dashboard-medecin.php">Mon planning</a>
+        <a href="#">Tarifs pro</a>
+        <a href="#">Support</a>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <a href="#">À propos</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Medical_RDV. Tous droits réservés.</span>
+      <div class="footer-legal">
+        <a href="#">RGPD</a>
+        <a href="#">Cookies</a>
+        <a href="#">CGU</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40)
+})
+// Scroll reveal
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('on'),i*100)
+  })
+},{threshold:.1})
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el))
+// Date pill
+function selectDate(el){
+  document.querySelectorAll('.date-pill').forEach(d=>d.classList.remove('sel'))
+  el.classList.add('sel')
+}
+// Slot pick
+function pickSlot(el){
+  document.querySelectorAll('.slot:not(.full)').forEach(s=>s.classList.remove('chosen'))
+  el.classList.add('chosen')
+}
+// Step hover
+document.querySelectorAll('.step').forEach(s=>{
+  s.addEventListener('mouseenter',()=>{
+    document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'))
+    s.classList.add('active')
+  })
+})
+</script>
+</body>
+</html>
