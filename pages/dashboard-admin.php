@@ -217,6 +217,10 @@ tr:hover td{background:rgba(0,0,0,.01)}
 @media(max-width:1100px){.main-grid{grid-template-columns:1fr}.big-stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:768px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:16px}}
 </style>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 

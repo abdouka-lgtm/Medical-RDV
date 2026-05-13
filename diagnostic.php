@@ -23,6 +23,10 @@ th{background:#f0f0f0;font-weight:600}
 code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:12px}
 .btn{display:inline-block;padding:10px 20px;background:#0B7A5E;color:#fff;border-radius:8px;text-decoration:none;font-size:14px;margin-top:10px}
 </style>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 <h1>🔍 Diagnostic Medical_RDV</h1>

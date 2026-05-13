@@ -229,6 +229,10 @@ textarea.motif:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(11,122,94,
 .login-notice a{color:var(--em);font-weight:600;text-decoration:none}
 @media(max-width:1000px){.prof-body{grid-template-columns:1fr}.prof-header,.nav{padding-left:24px;padding-right:24px}.prof-body{padding:24px}.ph-main{flex-wrap:wrap}.ph-side{text-align:left}}
 </style>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 

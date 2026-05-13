@@ -218,6 +218,10 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
 @media(max-width:1100px){.body-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:768px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:16px}}
 </style>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 <aside class="sidebar">

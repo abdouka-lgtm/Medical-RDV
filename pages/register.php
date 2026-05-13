@@ -300,6 +300,10 @@ input::placeholder{color:rgba(107,128,153,.5)}
 .btn-goto:hover{box-shadow:0 8px 24px rgba(11,122,94,.3);transform:translateY(-1px)}
 @media(max-width:640px){.nav{padding:16px 20px}.progress-bar{padding:0 20px}.main{padding:28px 20px 60px}.role-grid,.fields-grid{grid-template-columns:1fr}.f-full{grid-column:1}}
 </style>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 
