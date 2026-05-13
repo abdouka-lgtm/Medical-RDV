@@ -216,6 +216,10 @@ input[type=checkbox]{width:16px;height:16px;accent-color:var(--em);cursor:pointe
 .dh{font-size:10px;color:var(--slate);margin-top:7px;text-align:center}
 @media(max-width:900px){body{flex-direction:column}.left{padding:28px 24px;min-height:28vh}.right{width:100%;padding:32px 24px}.badges{display:none}}
 </style>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 

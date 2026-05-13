@@ -128,6 +128,10 @@ body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(-
 .empty p{font-size:14px;color:var(--slate)}
 @media(max-width:1000px){.page-body{grid-template-columns:1fr;padding:24px}.filters{position:static}.search-hero{padding:36px 24px}.nav{padding:0 20px}}
 </style>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 
